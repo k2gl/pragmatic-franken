@@ -13,6 +13,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Release Please
-        uses: googleapis/release-please-action@v5
+        uses: googleapis/release-please-action@0193f675b3203d1231a2702621a6846a778cee37 # v5
         with:
           release-type: simple

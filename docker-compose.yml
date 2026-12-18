@@ -52,7 +52,8 @@ services:
         admin :2019
         metrics
       # Consumed by the Caddy mercure block (process env, not dotenv-readable).
-      MERCURE_JWT_SECRET: "${MERCURE_JWT_SECRET:-!ChangeMe!}"
+      MERCURE_JWT_SECRET: "${MERCURE_JWT_SECRET:-local-development-mercure-key-change-me}"
+      MERCURE_TRANSPORT_PATH: "${MERCURE_TRANSPORT_PATH:-/data/mercure.db}"
       XDEBUG_MODE: "${XDEBUG_MODE:-off}"
       XDEBUG_CLIENT_HOST: "host.docker.internal"
       XDEBUG_START_WITH_REQUEST: "yes"

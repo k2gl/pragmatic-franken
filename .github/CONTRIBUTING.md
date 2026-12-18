@@ -24,6 +24,10 @@ make docs-check       # docs must match reality
 git commit -m "feat: describe your change"
 ```
 
+With PHP 8.5 and Composer installed on the host, the optional
+[pre-commit](https://pre-commit.com/) hook checks staged PHP files with the
+project's installed Pint version. Run `pre-commit install` after `make install`.
+
 ## Ground rules
 
 - Vertical Slices: feature code goes to `src/{Context}/Features/{Feature}/`

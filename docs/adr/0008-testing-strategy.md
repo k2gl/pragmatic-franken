@@ -6,12 +6,12 @@ date: 2026-04-27
 supersedes: []
 superseded_by: []
 audience: both
-summary: "PHPUnit 12 with mirror-of-src test layout; pyramid 60/30/10 (unit/integration/e2e); CI enforces a global 60% statement-coverage floor (dev/check-coverage.php); per-layer targets are recommended fork policy."
+summary: "PHPUnit 13 with mirror-of-src test layout; pyramid 60/30/10 (unit/integration/e2e); CI enforces a global 60% statement-coverage floor (dev/check-coverage.php); per-layer targets are recommended fork policy."
 ---
 
 # ADR-0008: Testing Strategy
 
-**TL;DR:** PHPUnit 12 is the test framework. Tests mirror `src/` one-to-one. Test type is encoded by the base class plus a `#[Group]` attribute, not by a top-level directory. CI enforces one global coverage floor — 60 % of statements (`dev/check-coverage.php`, clover report); the per-layer targets below are recommended fork policy, not a CI gate.
+**TL;DR:** PHPUnit 13 is the test framework. Tests mirror `src/` one-to-one. Test type is encoded by the base class plus a `#[Group]` attribute, not by a top-level directory. CI enforces one global coverage floor — 60 % of statements (`dev/check-coverage.php`, clover report); the per-layer targets below are recommended fork policy, not a CI gate.
 
 ## Context
 
@@ -19,7 +19,7 @@ We considered PHPUnit vs Pest, and three layouts: separated `Unit/Integration/En
 
 ## Decision
 
-1. **Framework: PHPUnit 12.** Mature, deeply integrated with Symfony Test framework, abundant AI training data, full PHPStan compatibility. Pest is rejected for this boilerplate (less AI training data, extra plugin layer with Symfony).
+1. **Framework: PHPUnit 13.** Mature, deeply integrated with Symfony Test framework, abundant AI training data, full PHPStan compatibility. Pest is rejected for this boilerplate (less AI training data, extra plugin layer with Symfony).
 2. **Layout: mirror of `src/`** at `tests/Context/{Name}/Features/{Feature}/`; test *type* via base class + `#[Group]` attribute (table below).
 3. **Pyramid: 60 / 30 / 10** (unit / integration / e2e). Most logic is exercised in cheap unit tests; integration covers persistence, Messenger, and external adapters; e2e validates HTTP contracts. The shipped example slices intentionally skew toward e2e to demonstrate the HTTP contracts end-to-end; the 60/30/10 ratio is the target for a fork's own code, not a property of this template's reference suite.
 4. **Coverage targets** (global 60 % floor enforced in CI; per-layer values are recommended fork policy):
