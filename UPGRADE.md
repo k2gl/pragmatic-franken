@@ -4,7 +4,7 @@ Templates aren't merged — they're applied. Each release lists the few changes
 worth porting into projects built from this skeleton, smallest diff first.
 How-to: [`docs/guides/fork-maintenance.md`](docs/guides/fork-maintenance.md).
 
-## Upcoming release
+## v1.2.0
 
 FrankenPHP now includes Mercure 1.0. Port the updated `docker/frankenphp/Caddyfile`
 together with the pinned base image. The hub uses the Bolt transport's `path`
