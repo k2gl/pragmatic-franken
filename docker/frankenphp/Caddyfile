@@ -37,7 +37,10 @@
 # plain HTTP (MERCURE_URL), avoiding TLS and Host-matching pitfalls in-container.
 http://:3000 {
 	mercure {
-		transport_url {$MERCURE_TRANSPORT_URL:bolt:///data/mercure.db}
+		transport bolt {
+			path {$MERCURE_TRANSPORT_PATH:/data/mercure.db}
+		}
+		protocol_version_compatibility 8
 		publisher_jwt {env.MERCURE_JWT_SECRET}
 		subscriber_jwt {env.MERCURE_JWT_SECRET}
 		anonymous

@@ -53,6 +53,7 @@ services:
       MERCURE_URL: "http://localhost:3000/.well-known/mercure"
       MERCURE_PUBLIC_URL: "${MERCURE_PUBLIC_URL:-}"
       MERCURE_JWT_SECRET: "${MERCURE_JWT_SECRET:-}"
+      MERCURE_TRANSPORT_PATH: "${MERCURE_TRANSPORT_PATH:-/data/mercure.db}"
       # Behind the front proxy Symfony must trust X-Forwarded-* only from it,
       # otherwise REMOTE_ADDR is the proxy IP for every client.
       TRUSTED_PROXIES: "${TRUSTED_PROXIES:-127.0.0.0/8,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16}"

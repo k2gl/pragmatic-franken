@@ -4,6 +4,21 @@ Templates aren't merged — they're applied. Each release lists the few changes
 worth porting into projects built from this skeleton, smallest diff first.
 How-to: [`docs/guides/fork-maintenance.md`](docs/guides/fork-maintenance.md).
 
+## Upcoming release
+
+FrankenPHP now includes Mercure 1.0. Port the updated `docker/frankenphp/Caddyfile`
+together with the pinned base image. The hub uses the Bolt transport's `path`
+configuration and explicitly selects protocol compatibility version 8 for the
+existing Symfony Mercure clients and subscription URLs. Set
+`MERCURE_TRANSPORT_PATH` if your fork stores its Bolt database at a custom path.
+Use a random HMAC secret of at least 32 bytes for deployments. See the upstream
+[Mercure 1.0 upgrade guide](https://mercure.rocks/docs/UPGRADE) before migrating
+clients and token issuers to the modern protocol.
+
+Reinstall development dependencies to move the test stack to PHPUnit 13 and
+Fluent Assertions 13. Review the updated PHPUnit XML configuration and run
+`make ci` in your fork.
+
 ## v1.1.0
 
 1. **Invariants moved into the core** (ADR-0018). `Task` now has a private

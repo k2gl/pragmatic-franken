@@ -21,7 +21,7 @@ MERCURE_URL=http://localhost:3000/.well-known/mercure
 # Public URL — sent to browser clients
 MERCURE_PUBLIC_URL=https://pragmatic-franken.localhost:4750/.well-known/mercure
 # Signs hub JWTs (publisher_jwt / subscriber_jwt in the Caddyfile)
-MERCURE_JWT_SECRET=!ChangeMe!
+MERCURE_JWT_SECRET=local-development-mercure-key-change-me
 ```
 
 Override in `.env.local` only when you deviate from these defaults; `make init name=my-app` rewrites the public hostname and rotates the secret. `.env.test` carries committed stubs — MercureBundle resolves the hub URL eagerly at container compile time, so the vars must exist even where no hub runs (CI).

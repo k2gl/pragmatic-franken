@@ -3,7 +3,7 @@
 # ============================================================================
 # STAGE 1: Base — system dependencies and PHP extensions
 # ============================================================================
-FROM dunglas/frankenphp:1-php8.5-alpine AS php_base
+FROM dunglas/frankenphp:1-php8.5-alpine@sha256:1bc06e68b544a4b195fc9ca41e5720637861ce44c8d47e2cd760d3f56a7ecb00 AS php_base
 
 WORKDIR /app
 

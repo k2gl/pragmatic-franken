@@ -72,7 +72,7 @@ jobs:
             -e APP_SECRET=release-check-secret \
             -e MERCURE_URL=http://localhost:3000/.well-known/mercure \
             -e MERCURE_PUBLIC_URL=http://localhost:3000/.well-known/mercure \
-            -e MERCURE_JWT_SECRET=release-check-mercure \
+            -e MERCURE_JWT_SECRET=release-check-mercure-not-for-production \
             app:candidate
           ok=""
           for i in $(seq 1 30); do
