@@ -13,8 +13,19 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      actions: write
     steps:
       - name: Release Please
+        id: release
         uses: googleapis/release-please-action@0193f675b3203d1231a2702621a6846a778cee37 # v5
         with:
           release-type: simple
+
+      # Release Please creates its tag with GITHUB_TOKEN, which does not start
+      # the tag-push workflow. Dispatch against that tag to publish its image.
+      - name: Publish versioned image
+        if: steps.release.outputs.release_created == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.release.outputs.tag_name }}
+        run: gh workflow run release.yml --repo "$GITHUB_REPOSITORY" --ref "$RELEASE_TAG"
