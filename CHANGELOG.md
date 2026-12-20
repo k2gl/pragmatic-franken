@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.1](https://github.com/k2gl/pragmatic-franken/compare/v1.2.0...v1.2.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* **deps:** refresh locked dependencies and stale workflow ([9b755ba](https://github.com/k2gl/pragmatic-franken/commit/9b755ba1884de6ea6907d12d21c92abe69e1f6ac))
+
 ## [1.2.0](https://github.com/k2gl/pragmatic-franken/compare/v1.1.2...v1.2.0) (2026-12-18)
 
 
