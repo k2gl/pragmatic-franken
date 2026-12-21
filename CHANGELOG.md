@@ -5,7 +5,7 @@
 
 ### Bug Fixes
 
-* **deps:** patch phpseclib and Twig vulnerabilities ([36ef494](https://github.com/k2gl/pragmatic-franken/commit/36ef49407eb54ec0e97c27a8173184e9ab25f100))
+* **deps:** patch phpseclib and Twig vulnerabilities (phpseclib 4.0.5, Twig 3.32.1) ([36ef494](https://github.com/k2gl/pragmatic-franken/commit/36ef49407eb54ec0e97c27a8173184e9ab25f100))
 
 ## [1.2.1](https://github.com/k2gl/pragmatic-franken/compare/v1.2.0...v1.2.1) (2026-12-20)
 
