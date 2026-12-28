@@ -1,7 +1,7 @@
 ---
 audience: both
 tier: 2
-last_reviewed: 2026-06-12
+last_reviewed: 2026-12-28
 summary: "Step-by-step guide for adding real-time server-sent events to a vertical slice via Mercure and FrankenPHP's built-in hub."
 ---
 
@@ -25,6 +25,14 @@ MERCURE_JWT_SECRET=local-development-mercure-key-change-me
 ```
 
 Override in `.env.local` only when you deviate from these defaults; `make init name=my-app` rewrites the public hostname and rotates the secret. `.env.test` carries committed stubs — MercureBundle resolves the hub URL eagerly at container compile time, so the vars must exist even where no hub runs (CI).
+
+The bundle explicitly uses `protocol_version: '0.x'` for the existing
+`topic` subscriptions, `mercure` JWT claim and `mercureAuthorization` cookie.
+MercureBundle 0.7 defaults to protocol 1.0. When migrating, update the hub,
+publisher and browser together. Configure the issuer, subject and client ID
+for the 1.0 access tokens and switch the browser's topic matcher. The
+production image smoke test publishes an event through the application to
+check the bundled hub's publisher configuration.
 
 ## Publishing from a slice
 
