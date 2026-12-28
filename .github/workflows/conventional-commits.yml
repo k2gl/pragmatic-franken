@@ -17,7 +17,7 @@ jobs:
           persist-credentials: false
 
       - name: Check Conventional Commits
-        uses: webiny/action-conventional-commits@d13e2e7762992979ec06e9b5b7c7d24af1d7d7fd # v1.4.2
+        uses: webiny/action-conventional-commits@7f91b1595ca1951cdb671ddc9f07a49081ec5b69 # v1.4.2
         with:
           # Allowed types: feat, fix, docs, style, refactor, test, chore, perf, ci, build
           allowed-types: |

@@ -1,6 +1,8 @@
 mercure:
     hubs:
         default:
+            # Match the Caddy hub and existing EventSource topic subscriptions.
+            protocol_version: '0.x'
             url: '%env(MERCURE_URL)%'
             public_url: '%env(MERCURE_PUBLIC_URL)%'
             jwt:

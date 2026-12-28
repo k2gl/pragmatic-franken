@@ -56,7 +56,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup PHP
-        uses: shivammathur/setup-php@5f1304b0609e3fa262f44beac993bd4bafd5ce26 # v2
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
         with:
           php-version: '8.5'
           extensions: mbstring, xml, ctype, iconv, intl, pdo_pgsql
@@ -156,7 +156,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup PHP
-        uses: shivammathur/setup-php@5f1304b0609e3fa262f44beac993bd4bafd5ce26 # v2
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
         with:
           php-version: '8.5'
           extensions: mbstring, xml, ctype, iconv, intl, pdo_pgsql
@@ -274,6 +274,14 @@ jobs:
             exit 1
           fi
           docker exec prod php bin/console about
+
+      - name: Publish a live update through the bundled Mercure hub
+        run: |
+          response=$(docker exec prod curl --silent --show-error --fail-with-body --max-time 15 \
+            -H 'Content-Type: application/json' \
+            --data '{"topic":"https://example.org/ci/live-update","data":{"event":"smoke"}}' \
+            http://localhost:8080/notification/live-update)
+          jq -e '.data.messageId | type == "string" and length > 0' <<< "$response"
 
       - name: Container security scan (Trivy)
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
