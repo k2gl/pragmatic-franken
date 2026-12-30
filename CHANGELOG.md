@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.2.3](https://github.com/k2gl/pragmatic-franken/compare/v1.2.2...v1.2.3) (2026-12-30)
+
+
+### Bug Fixes
+
+* **deps:** require Sigstore Verify 1.7.1 and update Predis ([#85](https://github.com/k2gl/pragmatic-franken/issues/85)) ([dfa66fc](https://github.com/k2gl/pragmatic-franken/commit/dfa66fc4bd6023e04eeacac30e4c2d485702793d))
+* **deps:** require the patched Sigstore verifier and update Predis ([dfa66fc](https://github.com/k2gl/pragmatic-franken/commit/dfa66fc4bd6023e04eeacac30e4c2d485702793d))
+* **deps:** require the patched TUF client and update Predis ([026d304](https://github.com/k2gl/pragmatic-franken/commit/026d304e25c40e775f0becfbfb604d10760d5667))
+
 ## [1.2.2](https://github.com/k2gl/pragmatic-franken/compare/v1.2.1...v1.2.2) (2026-12-21)
 
 
