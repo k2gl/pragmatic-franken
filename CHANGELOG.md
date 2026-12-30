@@ -2,12 +2,12 @@
 
 ## [1.2.3](https://github.com/k2gl/pragmatic-franken/compare/v1.2.2...v1.2.3) (2026-12-30)
 
-
 ### Bug Fixes
 
-* **deps:** require Sigstore Verify 1.7.1 and update Predis ([#85](https://github.com/k2gl/pragmatic-franken/issues/85)) ([dfa66fc](https://github.com/k2gl/pragmatic-franken/commit/dfa66fc4bd6023e04eeacac30e4c2d485702793d))
-* **deps:** require the patched Sigstore verifier and update Predis ([dfa66fc](https://github.com/k2gl/pragmatic-franken/commit/dfa66fc4bd6023e04eeacac30e4c2d485702793d))
-* **deps:** require the patched TUF client and update Predis ([026d304](https://github.com/k2gl/pragmatic-franken/commit/026d304e25c40e775f0becfbfb604d10760d5667))
+* Update the attestation verifier to [Sigstore Verify 1.7.1](https://github.com/k2gl/sigstore-verify/releases/tag/1.7.1) and [TUF 1.3.0](https://github.com/k2gl/tuf/releases/tag/1.3.0) to enforce targets expiry and retain version history on repeated refreshes.
+* Update Predis to [3.9.0](https://github.com/predis/predis/releases/tag/v3.9.0) to address [GHSA-76pm-m236-89rf](https://github.com/predis/predis/security/advisories/GHSA-76pm-m236-89rf) on persistent connections.
+
+Thank you to Dickson Wu (SEAL & CertiK) for privately reporting both TUF issues and providing test cases. [Dependency changes in #85](https://github.com/k2gl/pragmatic-franken/pull/85).
 
 ## [1.2.2](https://github.com/k2gl/pragmatic-franken/compare/v1.2.1...v1.2.2) (2026-12-21)
 
